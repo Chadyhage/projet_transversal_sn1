@@ -132,6 +132,9 @@ if ($message != '') {
 }
 ?>
 
+<!-- Visuel du pendu : image 1 (7 vies, potence vide) à image 8 (0 vie, partie perdue) -->
+<img src="images/pendu_<?php echo 8 - $partie['vies']; ?>.svg" alt="Le pendu, il reste <?php echo $partie['vies']; ?> vies" width="220" height="260">
+
 <p>Vies restantes : <?php echo $partie['vies']; ?></p>
 <p>Essais : <?php echo $partie['essais']; ?></p>
 <p>Lettres déjà testées : <?php echo implode(', ', $partie['lettres']); ?></p>
