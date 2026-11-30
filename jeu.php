@@ -12,7 +12,7 @@ if (isset($_POST['niveau'])) {
         exit;
     }
 
-    $requete = $dbh->prepare('SELECT id, word FROM words WHERE difficulty = ? ORDER BY RAND() LIMIT 1');
+    $requete = $dbh->prepare('SELECT id, word, definition FROM words WHERE difficulty = ? ORDER BY RAND() LIMIT 1');
     $requete->execute(array($niveau));
     $resultat = $requete->fetchAll(PDO::FETCH_ASSOC);
     $mot = $resultat[0]['word'];
@@ -32,6 +32,7 @@ if (isset($_POST['niveau'])) {
     $_SESSION['partie'] = array(
         'id_mot' => $resultat[0]['id'],
         'mot' => $mot,
+        'definition' => $resultat[0]['definition'],
         'niveau' => $niveau,
         'lettres' => $lettresRevelees,
         'vies' => 7,
@@ -142,6 +143,25 @@ if ($message != '') {
     <?php if ($partie['victoire'] == 1) { ?>
         <h2>Victoire !</h2>
         <p>Vous gagnez <?php echo $partie['points']; ?> points.</p>
+
+        <button type="button" id="carteDefinition" class="carte-cadeau">
+            <span class="cadeau-titre">🎁 Clique ici pour ouvrir la définition</span>
+            <span class="cadeau-texte">
+                🎄
+                <?php
+                if (!empty($partie['definition'])) {
+                    echo proteger($partie['definition']);
+                } else {
+                    echo "Pas de définition pour ce mot.";
+                }
+                ?>
+            </span>
+        </button>
+        <script>
+            document.getElementById('carteDefinition').addEventListener('click', function () {
+                this.classList.toggle('ouverte');
+            });
+        </script>
     <?php } else { ?>
         <h2>Défaite</h2>
         <p>Vous perdez <?php echo -$partie['points']; ?> points.</p>
