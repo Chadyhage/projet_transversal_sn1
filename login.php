@@ -5,7 +5,7 @@ interdireSiConnecte();
 
 $message = '';
 
-if (isset($_POST['email'])) {
+if (isset($_POST['email'], $_POST['mdp'])) {
     $email = $_POST['email'];
     $mdp = $_POST['mdp'];
 

@@ -4,15 +4,15 @@ require_once 'includes/fonctions.php';
 interdireSiConnecte();
 $message = '';
 
-if (isset($_POST['email'])) {
+if (isset($_POST['email'], $_POST['pseudo'], $_POST['mdp'])) {
     $email = $_POST['email'];
-    $pseudo = $_POST['pseudo'];
+    $pseudo = trim($_POST['pseudo']);
     $mdp = $_POST['mdp'];
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $message = "L'adresse email n'est pas valide.";
-    } elseif ($pseudo == '') {
-        $message = "Le pseudo est obligatoire.";
+    } elseif ($pseudo == '' || strlen($pseudo) > 20) {
+        $message = "Le pseudo doit contenir entre 1 et 20 caractères.";
     } elseif (strlen($mdp) < 12) {
         $message = "Le mot de passe doit contenir au moins 12 caractères.";
     } elseif (!preg_match('/[A-Z]/', $mdp) || !preg_match('/[a-z]/', $mdp) || !preg_match('/[0-9]/', $mdp) || !preg_match('/[^A-Za-z0-9]/', $mdp)) {
